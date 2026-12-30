@@ -797,6 +797,21 @@
       animation: revealUp 0.5s ease;
     }
 
+    /* Viral "Create Your Own Surprise" Footer Card */
+    .create-own-card {
+      text-align: center;
+      background: linear-gradient(145deg, rgba(255, 240, 247, 0.9), rgba(247, 230, 255, 0.88));
+      border: 2px dashed var(--pink-300);
+    }
+    .create-own-text {
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
     /* Floating Customize FAB (Creator Mode Only) */
     #customizeFab {
       position: fixed;
@@ -1097,6 +1112,40 @@
       flex-wrap: wrap;
     }
 
+    .share-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .share-status-badge.short {
+      background: #e3fcef;
+      color: #0a7d44;
+    }
+    .share-status-badge.fallback {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .share-diagnostic {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff8e6;
+      border: 1.5px solid #ffd166;
+      color: #6b4e00;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      text-align: left;
+    }
+    .share-diagnostic.show { display: block; }
+
     /* Status Tracker Card */
     .status-card {
       padding: 16px;
@@ -1366,6 +1415,14 @@
         </div>
       </div>
     </section>
+
+    <!-- Viral "Create Your Own Surprise" Footer Card (Visible even in shared Gift Mode) -->
+    <section class="section-card create-own-card" id="createOwnSection">
+      <div class="create-own-text">তুমিও কি প্রিয়জনের জন্য এমন স্পেশাল ২০২৭ সারপ্রাইজ বানাতে চাও? 🎀✨</div>
+      <button id="createOwnBtn" class="btn-barbie" style="max-width: 300px; margin: 0 auto; padding: 13px 22px; font-size: 1.05rem;" type="button">
+        নিজের সারপ্রাইজ বানাও 🧸💌
+      </button>
+    </section>
   </main>
 
   <!-- Floating Customize Button (Hidden automatically in shared Gift Mode) -->
@@ -1443,9 +1500,11 @@
             <div style="font-family:'Baloo Da 2',sans-serif; font-weight:800; color:var(--pink-600); font-size:0.98rem;">
               🎉 তোমার স্পেশাল সারপ্রাইজ লিংক রেডি!
             </div>
+            <div id="shareStatusBadge" class="share-status-badge short" style="display:none;"></div>
             <div class="share-link-row">
               <input type="text" id="generatedUrlInput" readonly />
             </div>
+            <div id="shareDiagnostic" class="share-diagnostic"></div>
             <div class="share-mini-btns">
               <button id="copyAgainBtn" class="btn-soft" style="flex:1; padding:8px 12px; font-size:0.88rem;" type="button">📋 আবার কপি</button>
               <button id="nativeShareBtn" class="btn-soft" style="flex:1; padding:8px 12px; font-size:0.88rem;" type="button">💌 শেয়ার করো</button>
@@ -1606,12 +1665,12 @@
     const previewApplyBtn = document.getElementById("previewApplyBtn");
     const generateLinkBtn = document.getElementById("generateLinkBtn");
     const shareResultBox = document.getElementById("shareResultBox");
+    const shareStatusBadge = document.getElementById("shareStatusBadge");
+    const shareDiagnostic = document.getElementById("shareDiagnostic");
     const generatedUrlInput = document.getElementById("generatedUrlInput");
     const copyAgainBtn = document.getElementById("copyAgainBtn");
     const nativeShareBtn = document.getElementById("nativeShareBtn");
-
-    const statusIdInput = document.getElementById("statusIdInput");
-    const checkStatusBtn = document.getElementById("checkStatusBtn");
+    const createOwnBtn = document.getElementById("createOwnBtn");
     const statusOutput = document.getElementById("statusOutput");
 
     const lightbox = document.getElementById("lightbox");
@@ -2356,6 +2415,35 @@
       if (e.target === drawerModal) closeDrawer();
     });
 
+    // Transition smoothly from Gift Mode into fresh Creator Mode
+    createOwnBtn.addEventListener("click", () => {
+      try {
+        window.history.replaceState({}, "", buildBaseUrl());
+      } catch (_) {}
+
+      state.isGiftMode = false;
+      state.wishId = null;
+      state.receiverName = "";
+      state.senderName = "";
+      state.secretCode = "";
+      state.secretHint = "";
+      state.opened = false;
+      state.accepted = false;
+      state.photos = JSON.parse(JSON.stringify(DEFAULT_PHOTOS));
+
+      customizeFab.classList.remove("hidden");
+      shareResultBox.classList.remove("show");
+      applyStateToUI(false);
+
+      tabCreateBtn.classList.add("active");
+      tabStatusBtn.classList.remove("active");
+      tabCreatePane.style.display = "block";
+      tabStatusPane.style.display = "none";
+
+      openDrawer();
+      showToast("এখন তোমার নিজের সারপ্রাইজ সাজাও! 🎀✨");
+    });
+
     tabCreateBtn.addEventListener("click", () => {
       tabCreateBtn.classList.add("active");
       tabStatusBtn.classList.remove("active");
@@ -2432,6 +2520,8 @@
       };
 
       let finalUrl = "";
+      shareDiagnostic.classList.remove("show");
+      shareDiagnostic.innerHTML = "";
 
       try {
         const shortId = makeShortId(6);
@@ -2439,6 +2529,10 @@
         finalUrl = `${buildBaseUrl()}?id=${shortId}`;
         localStorage.setItem("lastWish2027Id", shortId);
         statusIdInput.value = shortId;
+
+        shareStatusBadge.style.display = "inline-flex";
+        shareStatusBadge.className = "share-status-badge short";
+        shareStatusBadge.textContent = "✨ শর্ট লিংক তৈরি হয়েছে!";
       } catch (err) {
         console.warn("Firestore save fallback triggered:", err);
         const fallbackData = {
@@ -2452,6 +2546,13 @@
         };
         const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(fallbackData))));
         finalUrl = `${buildBaseUrl()}?d=${encodeURIComponent(encoded)}`;
+
+        const errCode = escapeHtml(err?.code || err?.message || "unknown-error");
+        shareStatusBadge.style.display = "inline-flex";
+        shareStatusBadge.className = "share-status-badge fallback";
+        shareStatusBadge.textContent = "⚠️ ব্যাকআপ বড় লিংক তৈরি হয়েছে";
+        shareDiagnostic.innerHTML = `<strong>কেন লিংক বড় হলো?</strong> Firebase Firestore-এ সেভ করা যায়নি (<code>${errCode}</code>)।<br/>ছোট <code>?id=</code> লিংক পেতে Firebase Console (<code>wish-388de</code>)-এ গিয়ে <strong>Firestore Database</strong> তৈরি করো এবং <strong>Rules</strong> পাবলিশ করো।`;
+        shareDiagnostic.classList.add("show");
       }
 
       generatedUrlInput.value = finalUrl;
