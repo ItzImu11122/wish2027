@@ -1,0 +1,2632 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff69b4" />
+  <title>শুভ নববর্ষ ২০২৭ 🎀🧸</title>
+
+  <!-- Clean Social / Messenger Link Preview -->
+  <meta property="og:title" content="শুভ নববর্ষ ২০২৭ — তোমার জন্য স্পেশাল সারপ্রাইজ 🎀🧸" />
+  <meta property="og:description" content="অনেক আদর আর ভালোবাসা দিয়ে সাজানো একটা স্পেশাল গিফট বক্স তোমার অপেক্ষায় 💌✨" />
+  <meta property="og:type" content="website" />
+
+  <!-- Modern Bangla & Playful Display Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet" />
+
+  <!-- Updated Unicode 15.1 Crisp Color Emojis (Twemoji v15.1.0) -->
+  <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --pink-50: #fff0f7;
+      --pink-100: #ffe0ef;
+      --pink-200: #ffc2e0;
+      --pink-300: #ff94c8;
+      --pink-400: #ff5ca8;
+      --pink-500: #f72585;
+      --pink-600: #d81b72;
+      --rose-gold: #f6bd60;
+      --lavender: #cdb4db;
+      --cream: #fffafb;
+      --text-dark: #4a1535;
+      --text-soft: #7b3b60;
+      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(255, 148, 200, 0.55);
+      --shadow-pink: 0 14px 38px rgba(247, 37, 133, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      font-family: 'Hind Siliguri', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(145deg, #ffe3f1 0%, #fff0f8 40%, #f7e6ff 75%, #ffe6f2 100%);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Updated Crisp Emoji Styling */
+    img.emoji {
+      height: 1.18em;
+      width: 1.18em;
+      margin: 0 0.06em 0 0.08em;
+      vertical-align: -0.2em;
+      display: inline-block;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Background Canvases */
+    #ambientCanvas, #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #ambientCanvas { z-index: 1; }
+    #fireworksCanvas { z-index: 35; }
+
+    /* Floating Top Controls */
+    .top-controls {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 60;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--pink-600);
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(247, 37, 133, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .icon-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(247, 37, 133, 0.24);
+    }
+
+    .icon-pill:active {
+      transform: scale(0.95);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+    }
+    .eq-bars span {
+      width: 3px;
+      background: var(--pink-500);
+      border-radius: 3px;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+    .eq-bars.playing span:nth-child(1) { animation: eq 0.7s infinite ease-in-out; }
+    .eq-bars.playing span:nth-child(2) { animation: eq 0.55s infinite ease-in-out 0.15s; }
+    .eq-bars.playing span:nth-child(3) { animation: eq 0.8s infinite ease-in-out 0.3s; }
+
+    @keyframes eq {
+      0%, 100% { height: 4px; }
+      50% { height: 13px; }
+    }
+
+    /* Loading Overlay */
+    #loadingOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: linear-gradient(145deg, #ffe2f0, #fff5fa, #f6e7ff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #loadingOverlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-teddy {
+      width: 96px;
+      height: 96px;
+      animation: bounceFloat 1.5s infinite ease-in-out;
+    }
+    .loader-text {
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--pink-600);
+    }
+
+    /* Lock / Intro Screen */
+    #lockScreen {
+      position: relative;
+      z-index: 10;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    #lockScreen.fade-out {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .lock-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      padding: 36px 24px 30px;
+      border-radius: 34px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-pink), inset 0 0 30px rgba(255, 194, 224, 0.35);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .ribbon-top {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 160px;
+      height: 8px;
+      background: linear-gradient(90deg, var(--pink-300), var(--pink-500), var(--rose-gold), var(--pink-500), var(--pink-300));
+      border-radius: 0 0 12px 12px;
+    }
+
+    .barbie-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fff0f7, #ffe0f0);
+      border: 1.5px solid var(--pink-200);
+      color: var(--pink-600);
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(247, 37, 133, 0.1);
+    }
+
+    .teddy-stage {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      margin: 4px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .teddy-glow {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 148, 200, 0.45), rgba(255, 194, 224, 0) 72%);
+      animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+
+    .teddy-svg {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      filter: drop-shadow(0 12px 18px rgba(216, 27, 114, 0.22));
+      animation: bounceFloat 2.8s infinite ease-in-out;
+    }
+
+    @keyframes bounceFloat {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    .lock-title {
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 1.75rem;
+      line-height: 1.28;
+      font-weight: 800;
+      color: var(--pink-600);
+      margin-bottom: 8px;
+    }
+
+    .lock-sub {
+      font-size: 1rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    /* Countdown Pill */
+    .countdown-box {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 0 auto 20px;
+      padding: 10px;
+      border-radius: 20px;
+      background: rgba(255, 240, 247, 0.9);
+      border: 1.5px dashed var(--pink-300);
+    }
+
+    .cd-item {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 7px 4px;
+      box-shadow: 0 4px 10px rgba(247, 37, 133, 0.08);
+    }
+
+    .cd-num {
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--pink-500);
+      line-height: 1.1;
+    }
+
+    .cd-lbl {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .countdown-done {
+      margin: 0 auto 20px;
+      padding: 10px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff0f7, #fff7e6);
+      border: 1.5px solid var(--rose-gold);
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pink-600);
+    }
+
+    /* Secret Lock Input */
+    .pin-box {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .pin-hint {
+      font-size: 0.88rem;
+      color: var(--pink-600);
+      font-weight: 600;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .pin-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--pink-200);
+      background: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text-dark);
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pin-input:focus {
+      border-color: var(--pink-500);
+      box-shadow: 0 0 0 4px rgba(247, 37, 133, 0.12);
+    }
+    .pin-error {
+      font-size: 0.85rem;
+      color: #d90429;
+      text-align: center;
+      margin-top: 6px;
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    /* Primary Barbie Button */
+    .btn-barbie {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 24px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff5ca8 0%, #f72585 55%, #e01e79 100%);
+      color: #ffffff;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(247, 37, 133, 0.36);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-barbie::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: skewX(-22deg);
+      animation: shine 2.8s infinite;
+    }
+
+    @keyframes shine {
+      0% { left: -80%; }
+      45%, 100% { left: 145%; }
+    }
+
+    .btn-barbie:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 32px rgba(247, 37, 133, 0.45);
+    }
+    .btn-barbie:active { transform: scale(0.97); }
+    .btn-barbie:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pink-300);
+      background: #fff;
+      color: var(--pink-600);
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-soft:hover {
+      background: var(--pink-50);
+      transform: translateY(-1px);
+    }
+
+    /* Main Surprise Container */
+    #mainContent {
+      position: relative;
+      z-index: 10;
+      display: none;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 74px 16px 88px;
+      animation: revealUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero-card {
+      position: relative;
+      padding: 34px 22px 28px;
+      border-radius: 34px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-pink);
+      text-align: center;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .crown-svg {
+      width: 58px;
+      height: 44px;
+      margin: 0 auto 6px;
+      display: block;
+      filter: drop-shadow(0 5px 10px rgba(246, 189, 96, 0.45));
+      animation: bounceFloat 3s infinite ease-in-out;
+    }
+
+    .year-display {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2.8rem, 11vw, 4.3rem);
+      line-height: 1.05;
+      background: linear-gradient(135deg, #f72585 0%, #ff69b4 45%, #f6bd60 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 5px 14px rgba(247, 37, 133, 0.2));
+      margin-bottom: 6px;
+    }
+
+    .hero-greeting {
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: clamp(1.45rem, 5.2vw, 2.05rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .hero-greeting span {
+      color: var(--pink-500);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--pink-100);
+      color: var(--pink-600);
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Glass Section Card */
+    .section-card {
+      position: relative;
+      padding: 26px 20px;
+      border-radius: 30px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      box-shadow: var(--shadow-pink);
+      margin-bottom: 24px;
+    }
+
+    .section-heading {
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--pink-600);
+      text-align: center;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Love Letter Box */
+    .letter-paper {
+      position: relative;
+      background: linear-gradient(180deg, #fffdfd 0%, #fff4f9 100%);
+      border: 1.5px solid var(--pink-200);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: inset 0 0 24px rgba(255, 194, 224, 0.25);
+    }
+
+    .letter-text {
+      font-size: 1.07rem;
+      line-height: 1.85;
+      color: var(--text-dark);
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 92px;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background: var(--pink-500);
+      vertical-align: -0.15em;
+      margin-left: 2px;
+      animation: blink 0.85s infinite;
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .letter-sign {
+      margin-top: 16px;
+      text-align: right;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--pink-600);
+    }
+
+    /* Polaroid Gallery (Centered cleanly for 1, 2, or 3 photos; hidden if 0 photos) */
+    #gallerySection {
+      display: none;
+    }
+
+    .polaroid-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      padding: 6px 4px;
+    }
+
+    .polaroid {
+      position: relative;
+      width: 100%;
+      max-width: 205px;
+      flex: 1 1 175px;
+      background: #ffffff;
+      padding: 11px 11px 16px;
+      border-radius: 16px;
+      box-shadow: 0 12px 26px rgba(74, 21, 53, 0.12);
+      border: 1.5px solid #ffe5f1;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-2.2deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.8deg); }
+    .polaroid:nth-child(3) { transform: rotate(-1.4deg); }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04) translateY(-4px);
+      box-shadow: 0 18px 34px rgba(247, 37, 133, 0.22);
+      z-index: 5;
+    }
+
+    .polaroid-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 66px;
+      height: 20px;
+      background: rgba(255, 148, 200, 0.65);
+      border-radius: 4px;
+      backdrop-filter: blur(4px);
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 11px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe0ef, #f7e6ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-cap {
+      margin-top: 10px;
+      text-align: center;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    /* Scratch Card Section */
+    .scratch-wrap {
+      position: relative;
+      max-width: 380px;
+      height: 150px;
+      margin: 0 auto;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2.5px dashed var(--pink-400);
+      background: linear-gradient(135deg, #fff5fa, #fff0f7, #fff9ec);
+      box-shadow: 0 10px 26px rgba(247, 37, 133, 0.14);
+      user-select: none;
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    .scratch-secret-title {
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--pink-500);
+      margin-bottom: 4px;
+    }
+
+    .scratch-secret-text {
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.45;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.6s ease;
+    }
+
+    #scratchCanvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-helper {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      margin-top: 10px;
+    }
+
+    /* Funny + Romantic Mini-Game */
+    .game-card {
+      text-align: center;
+    }
+
+    .game-question {
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .game-taunt {
+      min-height: 26px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--pink-600);
+      margin-bottom: 16px;
+    }
+
+    .game-arena {
+      position: relative;
+      min-height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px;
+      border-radius: 22px;
+      background: rgba(255, 240, 247, 0.72);
+      border: 1.5px solid var(--pink-200);
+      overflow: hidden;
+    }
+
+    .btn-yes {
+      padding: 13px 26px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff5ca8, #f72585);
+      color: #fff;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(247, 37, 133, 0.34);
+      transition: transform 0.2s ease;
+      z-index: 2;
+    }
+    .btn-yes:hover { transform: scale(1.06); }
+
+    .btn-no {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pink-300);
+      background: #fff;
+      color: var(--text-soft);
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+      z-index: 3;
+    }
+
+    .game-celebration {
+      display: none;
+      padding: 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff0f7, #fff7ea);
+      border: 2px solid var(--pink-300);
+      animation: revealUp 0.5s ease;
+    }
+
+    /* Floating Customize FAB (Creator Mode Only) */
+    #customizeFab {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      z-index: 70;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f72585, #b5179e);
+      color: #fff;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(181, 23, 158, 0.38);
+      transition: transform 0.2s ease;
+    }
+    #customizeFab:hover { transform: translateY(-2px) scale(1.03); }
+    #customizeFab.hidden { display: none !important; }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(74, 21, 53, 0.45);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .drawer-box {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88dvh;
+      background: #fff9fc;
+      border-radius: 28px;
+      border: 2px solid var(--pink-200);
+      box-shadow: 0 24px 60px rgba(74, 21, 53, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(34px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .drawer-header {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #ffe3f1, #fff0f7);
+      border-bottom: 1.5px solid var(--pink-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--pink-600);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      color: var(--pink-600);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(247, 37, 133, 0.14);
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px 18px 0;
+      background: #fff9fc;
+    }
+
+    .tab-btn {
+      padding: 9px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--pink-200);
+      background: #fff;
+      color: var(--text-soft);
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ff5ca8, #f72585);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(247, 37, 133, 0.25);
+    }
+
+    .drawer-body {
+      padding: 16px 18px 22px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--pink-200);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .form-control:focus {
+      border-color: var(--pink-500);
+    }
+    textarea.form-control {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 440px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    /* Photo Upload Slots */
+    .photo-slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .photo-slot {
+      position: relative;
+      border: 2px dashed var(--pink-300);
+      border-radius: 16px;
+      background: #fff;
+      padding: 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slot-preview {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 11px;
+      background: var(--pink-50);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--pink-500);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .slot-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slot-spinner {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 240, 247, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.74rem;
+      color: var(--pink-600);
+      font-weight: 700;
+    }
+    .slot-spinner.active { display: flex; }
+
+    .spin-ring {
+      width: 22px;
+      height: 22px;
+      border: 3px solid var(--pink-200);
+      border-top-color: var(--pink-500);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .slot-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(216, 27, 114, 0.9);
+      color: #fff;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .slot-remove.show { display: flex; }
+
+    .slot-caption {
+      width: 100%;
+      padding: 5px 7px;
+      border-radius: 9px;
+      border: 1px solid var(--pink-200);
+      font-family: inherit;
+      font-size: 0.76rem;
+      text-align: center;
+      outline: none;
+    }
+
+    /* Share Link Result Box */
+    .share-result {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff0f7, #f5eaff);
+      border: 1.5px solid var(--pink-300);
+    }
+    .share-result.show { display: block; }
+
+    .share-link-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .share-link-row input {
+      flex: 1;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--pink-200);
+      background: #fff;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+    }
+
+    .share-mini-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Status Tracker Card */
+    .status-card {
+      padding: 16px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1.5px solid var(--pink-200);
+      margin-top: 12px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--pink-100);
+      font-size: 0.94rem;
+    }
+    .status-row:last-child { border-bottom: none; }
+
+    .status-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .status-pill.yes { background: #e3fcef; color: #0a7d44; }
+    .status-pill.wait { background: #fff0f7; color: var(--pink-600); }
+
+    /* Photo Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(36, 9, 25, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      cursor: pointer;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 92vw;
+      max-height: 76dvh;
+      border-radius: 18px;
+      border: 4px solid #fff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    #lightboxCap {
+      color: #fff;
+      margin-top: 14px;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 140;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: rgba(74, 21, 53, 0.94);
+      color: #fff;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      opacity: 0;
+      max-width: 90vw;
+      text-align: center;
+      pointer-events: none;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Petal/Sparkle & Fireworks Canvases -->
+  <canvas id="ambientCanvas"></canvas>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay">
+    <svg class="loader-teddy" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="38" cy="40" r="19" fill="#D99B72"/>
+      <circle cx="38" cy="40" r="10" fill="#FFB3D9"/>
+      <circle cx="102" cy="40" r="19" fill="#D99B72"/>
+      <circle cx="102" cy="40" r="10" fill="#FFB3D9"/>
+      <circle cx="70" cy="68" r="42" fill="#E6AC84"/>
+      <ellipse cx="70" cy="80" rx="18" ry="13" fill="#FFF0F7"/>
+      <circle cx="55" cy="63" r="5" fill="#3B182C"/>
+      <circle cx="53.5" cy="61.5" r="1.8" fill="#FFFFFF"/>
+      <circle cx="85" cy="63" r="5" fill="#3B182C"/>
+      <circle cx="83.5" cy="61.5" r="1.8" fill="#FFFFFF"/>
+      <ellipse cx="44" cy="74" rx="7" ry="4" fill="#FF85C0" opacity="0.6"/>
+      <ellipse cx="96" cy="74" rx="7" ry="4" fill="#FF85C0" opacity="0.6"/>
+      <ellipse cx="70" cy="75" rx="6" ry="4.5" fill="#5E2B43"/>
+      <path d="M64 83 Q70 89 76 83" stroke="#5E2B43" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M70 103 L56 95 L56 111 Z" fill="#F72585"/>
+      <path d="M70 103 L84 95 L84 111 Z" fill="#F72585"/>
+      <circle cx="70" cy="103" r="5" fill="#FF94C8"/>
+    </svg>
+    <div class="loader-text">তোমার স্পেশাল সারপ্রাইজ সাজানো হচ্ছে... 🎀✨</div>
+  </div>
+
+  <!-- Top Controls -->
+  <div class="top-controls">
+    <button id="musicBtn" class="icon-pill" type="button" aria-label="Toggle music">
+      <span class="eq-bars" id="eqBars"><span></span><span></span><span></span></span>
+      <span id="musicBtnLabel">মিউজিক 🎵</span>
+    </button>
+  </div>
+
+  <!-- LOCK / SURPRISE INTRO SCREEN -->
+  <section id="lockScreen">
+    <div class="lock-card">
+      <div class="ribbon-top"></div>
+
+      <div class="barbie-badge">🎀 স্পেশাল ২০২৭ গিফট বক্স 🧸</div>
+
+      <!-- Custom High-Detail Cute Barbie Teddy SVG -->
+      <div class="teddy-stage">
+        <div class="teddy-glow"></div>
+        <svg class="teddy-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cute Barbie Tiara -->
+          <path d="M65 37 L74 22 L83 32 L90 17 L97 32 L106 22 L115 37 Z" fill="#FFD166" stroke="#F72585" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="90" cy="16" r="3.5" fill="#F72585"/>
+          <circle cx="74" cy="21" r="2.8" fill="#FF85C0"/>
+          <circle cx="106" cy="21" r="2.8" fill="#FF85C0"/>
+          <!-- Ears -->
+          <circle cx="48" cy="54" r="20" fill="#D5956B"/>
+          <circle cx="48" cy="54" r="11" fill="#FFB3D9"/>
+          <circle cx="132" cy="54" r="20" fill="#D5956B"/>
+          <circle cx="132" cy="54" r="11" fill="#FFB3D9"/>
+          <!-- Body -->
+          <ellipse cx="90" cy="138" rx="40" ry="34" fill="#D5956B"/>
+          <ellipse cx="90" cy="142" rx="25" ry="22" fill="#FFE6F2"/>
+          <!-- Head -->
+          <circle cx="90" cy="82" r="44" fill="#E6AB82"/>
+          <!-- Muzzle -->
+          <ellipse cx="90" cy="95" rx="19" ry="14" fill="#FFF2F8"/>
+          <!-- Eyes -->
+          <circle cx="73" cy="76" r="5.5" fill="#3B182C"/>
+          <circle cx="71.2" cy="74" r="2" fill="#FFFFFF"/>
+          <circle cx="107" cy="76" r="5.5" fill="#3B182C"/>
+          <circle cx="105.2" cy="74" r="2" fill="#FFFFFF"/>
+          <!-- Blush -->
+          <ellipse cx="60" cy="88" rx="8" ry="4.5" fill="#FF75B5" opacity="0.6"/>
+          <ellipse cx="120" cy="88" rx="8" ry="4.5" fill="#FF75B5" opacity="0.6"/>
+          <!-- Nose & Smile -->
+          <ellipse cx="90" cy="90" rx="6.5" ry="4.8" fill="#5E2B43"/>
+          <path d="M83 98 Q90 105 97 98" stroke="#5E2B43" stroke-width="2.8" stroke-linecap="round"/>
+          <!-- Satin Barbie Bow -->
+          <path d="M90 119 L72 109 L72 128 Z" fill="#F72585"/>
+          <path d="M90 119 L108 109 L108 128 Z" fill="#F72585"/>
+          <circle cx="90" cy="119" r="5.5" fill="#FF94C8"/>
+          <!-- Holding Glowing Pink Heart -->
+          <path d="M90 158 C90 158 67 143 67 130 C67 122 73 117 80 117 C85 117 88 120 90 123 C92 120 95 117 100 117 C107 117 113 122 113 130 C113 143 90 158 90 158 Z" fill="#FF4D9E" stroke="#FFFFFF" stroke-width="2.5"/>
+          <!-- Paws -->
+          <ellipse cx="62" cy="134" rx="13" ry="10" transform="rotate(-22 62 134)" fill="#E6AB82"/>
+          <ellipse cx="118" cy="134" rx="13" ry="10" transform="rotate(22 118 134)" fill="#E6AB82"/>
+        </svg>
+      </div>
+
+      <h1 class="lock-title" id="lockHeading">হ্যালো, প্রিয়তমা! 🩷</h1>
+      <p class="lock-sub" id="lockSubtitle">কেউ একজন অনেক আদর আর ভালোবাসা দিয়ে তোমার জন্য ২০২৭-এর স্পেশাল সারপ্রাইজ পাঠিয়েছে 💌✨</p>
+
+      <!-- Live 2027 Countdown -->
+      <div id="countdownWrap"></div>
+
+      <!-- Optional Secret Passcode Box -->
+      <div class="pin-box" id="pinBox" style="display:none;">
+        <div class="pin-hint" id="pinHintLabel">🔐 গোপন কোড দিয়ে আনলক করো</div>
+        <input type="text" id="pinInput" class="pin-input" placeholder="সিক্রেট কোড লিখো..." autocomplete="off" />
+        <div class="pin-error" id="pinError"></div>
+      </div>
+
+      <button id="openSurpriseBtn" class="btn-barbie" type="button">
+        সারপ্রাইজটা খোলো 🎁✨
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN REVEALED SURPRISE CONTENT -->
+  <main id="mainContent">
+    <!-- Hero Celebration Card -->
+    <section class="hero-card">
+      <svg class="crown-svg" viewBox="0 0 80 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 46 L6 16 L26 30 L40 8 L54 30 L74 16 L70 46 Z" fill="url(#crownGrad)" stroke="#F72585" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="40" cy="8" r="4.5" fill="#F72585"/>
+        <circle cx="6" cy="15" r="3.8" fill="#FF85C0"/>
+        <circle cx="74" cy="15" r="3.8" fill="#FF85C0"/>
+        <rect x="10" y="45" width="60" height="7" rx="3.5" fill="#F72585"/>
+        <defs>
+          <linearGradient id="crownGrad" x1="6" y1="8" x2="74" y2="48" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFE082"/>
+            <stop offset="1" stop-color="#F6BD60"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="year-display">2027</div>
+      <h2 class="hero-greeting">শুভ নববর্ষ, <span id="displayName">প্রিয়তমা</span>! 🎀💖</h2>
+      <div class="hero-tag" id="heroFunTag">আমার কিউট বার্বি + টেডি কুইন 🧸👑</div>
+
+      <div class="hero-actions">
+        <button id="fireworkBtn" class="btn-soft" type="button">আতশবাজি ফোটাও 🎆</button>
+        <button id="hugBtn" class="btn-soft" type="button">টেডি হাগ পাঠাও 🧸🫶</button>
+      </div>
+    </section>
+
+    <!-- Polaroid Photo Gallery (Shows ONLY when photos are added) -->
+    <section class="section-card" id="gallerySection">
+      <h3 class="section-heading">আমাদের কিউট মেমোরি বোর্ড 📸🩷</h3>
+      <div class="polaroid-grid" id="polaroidGrid"></div>
+    </section>
+
+    <!-- Typewriter Love Letter -->
+    <section class="section-card">
+      <h3 class="section-heading">তোমার জন্য মনের কথা 💌✨</h3>
+      <div class="letter-paper">
+        <div class="letter-text" id="typewriterText"></div>
+        <div class="letter-sign" id="displaySender">— শুধুই তোমার 🩷</div>
+      </div>
+    </section>
+
+    <!-- Interactive Scratch-to-Reveal Secret Promise -->
+    <section class="section-card">
+      <h3 class="section-heading">২০২৭-এর গোপন প্রমিজ ঘষে দেখো 🪄🎀</h3>
+      <div class="scratch-wrap" id="scratchWrap">
+        <div class="scratch-secret">
+          <div class="scratch-secret-title">✨ সিক্রেট প্রমিজ আনলক হয়েছে! ✨</div>
+          <div class="scratch-secret-text" id="displayPromise">২০২৭-এ রাগ কম করবো, আইসক্রিম বেশি খাওয়াবো আর তোমাকে আরও বেশি ভালোবাসবো! 🍦🧸💖</div>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+      <div class="scratch-helper" id="scratchHelper">আঙুল দিয়ে গোলাপি কার্ডটা ঘষো (অথবা ডাবল ট্যাপ করো) ✨</div>
+    </section>
+
+    <!-- Funny + Romantic Interactive Mini-Game -->
+    <section class="section-card game-card">
+      <h3 class="section-heading">একটা জরুরি প্রশ্ন! 🥹💍</h3>
+      <div class="game-question">২০২৭-এর প্রতিটা দিন কি আমার হাত ধরেই থাকবে? 🫶🩷</div>
+      <div class="game-taunt" id="gameTaunt">ভেবেচিন্তে উত্তর দিও কিন্তু! 😉</div>
+
+      <div class="game-arena" id="gameArena">
+        <button id="yesBtn" class="btn-yes" type="button">হ্যাঁ, সবসময়! 💖</button>
+        <button id="noBtn" class="btn-no" type="button">না 😒</button>
+      </div>
+
+      <div class="game-celebration" id="gameCelebration">
+        <div style="font-family:'Baloo Da 2',sans-serif; font-size:1.3rem; font-weight:800; color:var(--pink-600); margin-bottom:6px;">
+          ইয়েএএ! জানতাম তুমি হ্যাঁ-ই বলবে! 🥰🎆🧸
+        </div>
+        <div style="font-size:0.98rem; color:var(--text-dark); line-height:1.6;">
+          চুক্তি পাকা হয়ে গেল! ২০২৭-এ আর পালানোর কোনো সুযোগ নেই—সারা বছর আমার জ্বালাতন সহ্য করতে হবে! 🩷✨
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Customize Button (Hidden automatically in shared Gift Mode) -->
+  <button id="customizeFab" type="button">✨ নিজের মতো সাজাও</button>
+
+  <!-- Lightbox for Polaroids -->
+  <div id="lightbox">
+    <img id="lightboxImg" src="" alt="Memory" />
+    <div id="lightboxCap"></div>
+  </div>
+
+  <!-- Customization & Status Drawer Modal -->
+  <div class="modal-backdrop" id="drawerModal">
+    <div class="drawer-box">
+      <div class="drawer-header">
+        <div class="drawer-title">🎀 সারপ্রাইজ কাস্টমাইজার 🧸</div>
+        <button class="close-btn" id="closeDrawerBtn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="drawer-tabs">
+        <button class="tab-btn active" id="tabCreateBtn" type="button">✨ সাজাও ও লিংক বানাও</button>
+        <button class="tab-btn" id="tabStatusBtn" type="button">👀 স্ট্যাটাস দেখো</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- TAB 1: CREATE / CUSTOMIZE -->
+        <div id="tabCreatePane">
+          <div class="two-col">
+            <div class="form-group">
+              <label class="form-label" for="inputReceiver">প্রিয়জনের নাম 🩷</label>
+              <input type="text" id="inputReceiver" class="form-control" placeholder="প্রিয়জনের নাম লিখো..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inputSender">তোমার নাম 🧸</label>
+              <input type="text" id="inputSender" class="form-control" placeholder="তোমার নাম লিখো..." />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputMessage">নতুন বছরের চিঠি / উইশ 💌</label>
+            <textarea id="inputMessage" class="form-control" placeholder="মনের কথাগুলো এখানে লিখো..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputPromise">স্ক্র্যাচ কার্ডের গোপন প্রমিজ 🪄</label>
+            <input type="text" id="inputPromise" class="form-control" placeholder="যেমন: ২০২৭-এ আরও বেশি ঘুরতে নিয়ে যাবো!" />
+          </div>
+
+          <div class="two-col">
+            <div class="form-group">
+              <label class="form-label" for="inputSecretCode">গোপন লক কোড (অপশনাল) 🔐</label>
+              <input type="text" id="inputSecretCode" class="form-control" placeholder="ফাঁকা রাখলে লক থাকবে না" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inputSecretHint">কোডের হিন্ট (অপশনাল) 💡</label>
+              <input type="text" id="inputSecretHint" class="form-control" placeholder="যেমন: তোমার ডাকনাম কী?" />
+            </div>
+          </div>
+
+          <!-- 3 Photo Upload Slots (Cloudinary) -->
+          <div class="form-group">
+            <label class="form-label">ছবি যোগ করো (অপশনাল, সর্বোচ্চ ৩টি) 📸</label>
+            <div class="photo-slots" id="photoSlots"></div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+            <button id="previewApplyBtn" class="btn-soft" style="flex:1;" type="button">👁️ প্রিভিউ দেখো</button>
+            <button id="generateLinkBtn" class="btn-barbie" style="flex:1.6; padding:12px 18px; font-size:1rem;" type="button">
+              লিংক তৈরি ও কপি করো 🔗
+            </button>
+          </div>
+
+          <!-- Generated Shareable Link Box -->
+          <div class="share-result" id="shareResultBox">
+            <div style="font-family:'Baloo Da 2',sans-serif; font-weight:800; color:var(--pink-600); font-size:0.98rem;">
+              🎉 তোমার স্পেশাল সারপ্রাইজ লিংক রেডি!
+            </div>
+            <div class="share-link-row">
+              <input type="text" id="generatedUrlInput" readonly />
+            </div>
+            <div class="share-mini-btns">
+              <button id="copyAgainBtn" class="btn-soft" style="flex:1; padding:8px 12px; font-size:0.88rem;" type="button">📋 আবার কপি</button>
+              <button id="nativeShareBtn" class="btn-soft" style="flex:1; padding:8px 12px; font-size:0.88rem;" type="button">💌 শেয়ার করো</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LIVE SEEN & REACTION STATUS -->
+        <div id="tabStatusPane" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" for="statusIdInput">গিফট আইডি অথবা লিংক দাও 🔍</label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="statusIdInput" class="form-control" placeholder="যেমন: a7x9k2 বা পুরো লিংক" />
+              <button id="checkStatusBtn" class="btn-soft" type="button">চেক</button>
+            </div>
+          </div>
+
+          <div id="statusOutput">
+            <div class="status-card" style="text-align:center; color:var(--text-soft); font-size:0.94rem;">
+              লিংক তৈরি করার পর এখান থেকে লাইভ দেখতে পারবে—সে সারপ্রাইজটা খুলেছে কিনা আর “হ্যাঁ” বলেছে কিনা! 👀🩷
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast"></div>
+
+  <!-- Firebase v10.12.5 + App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      updateDoc,
+      increment,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-analytics.js";
+
+    /* ================= CONFIG ================= */
+    const CLOUDINARY_CLOUD_NAME = "dzyrlnftt";
+    const CLOUDINARY_UPLOAD_PRESET = "wishing her";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCZbSljHblrLYBUY57OnndjOYc02PaQlmw",
+      authDomain: "wish-388de.firebaseapp.com",
+      projectId: "wish-388de",
+      storageBucket: "wish-388de.firebasestorage.app",
+      messagingSenderId: "667035973251",
+      appId: "1:667035973251:web:79b26625fbc33726378db6",
+      measurementId: "G-MTHMJSF584"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    try {
+      if (location.protocol.startsWith("http")) getAnalytics(app);
+    } catch (_) {}
+
+    /* ================= HELPERS & UPDATED EMOJI ENGINE ================= */
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderEmojis(target = document.body) {
+      if (typeof window.twemoji !== "undefined" && target) {
+        try {
+          window.twemoji.parse(target, {
+            base: "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/",
+            folder: "svg",
+            ext: ".svg",
+            className: "emoji",
+            attributes: () => ({
+              loading: "lazy",
+              onerror: "this.replaceWith(document.createTextNode(this.alt))"
+            })
+          });
+        } catch (_) {}
+      }
+    }
+
+    // Grapheme splitter so Bangla conjuncts & modern emojis NEVER break
+    function splitGraphemes(str) {
+      if (typeof Intl !== "undefined" && Intl.Segmenter) {
+        const seg = new Intl.Segmenter("bn", { granularity: "grapheme" });
+        return Array.from(seg.segment(str), s => s.segment);
+      }
+      return Array.from(str);
+    }
+
+    /* ================= DEFAULT STATE (CLEAN & UNIVERSAL) ================= */
+    const DEFAULT_PHOTOS = [
+      { url: "", caption: "সবচেয়ে মিষ্টি হাসি 🌸" },
+      { url: "", caption: "আমাদের সুন্দর মুহূর্ত 🧸" },
+      { url: "", caption: "আমার প্রিয় মানুষ 💖" }
+    ];
+
+    const state = {
+      wishId: null,
+      isGiftMode: false,
+      receiverName: "",
+      senderName: "",
+      message: "শুভ নববর্ষ ২০২৭, আমার সবচেয়ে প্রিয় মানুষ! 🩷\n\nপুরোনো বছরের সব ক্লান্তি, অভিমান আর মন খারাপ পেছনে ফেলে চলো নতুন বছরটা শুরু করি একগাদা হাসি, আদর আর সুন্দর স্মৃতি দিয়ে। তুমি পাশে থাকলে আমার প্রতিটা দিনই উৎসবের মতো লাগে। 🧸✨\n\n২০২৭ তোমার জীবনে নিয়ে আসুক অফুরন্ত সুখ, শান্তি আর সফলতা—আর আমার জীবনে নিয়ে আসুক শুধু তোমাকে! 🎀💖",
+      promise: "২০২৭-এ রাগ কম করবো, আইসক্রিম বেশি খাওয়াবো আর তোমাকে আরও বেশি ভালোবাসবো! 🍦🧸💖",
+      secretCode: "",
+      secretHint: "",
+      photos: JSON.parse(JSON.stringify(DEFAULT_PHOTOS)),
+      uploadingCount: 0,
+      opened: false,
+      accepted: false
+    };
+
+    /* ================= DOM ELEMENTS ================= */
+    const loadingOverlay = document.getElementById("loadingOverlay");
+    const lockScreen = document.getElementById("lockScreen");
+    const mainContent = document.getElementById("mainContent");
+    const lockHeading = document.getElementById("lockHeading");
+    const lockSubtitle = document.getElementById("lockSubtitle");
+    const countdownWrap = document.getElementById("countdownWrap");
+    const pinBox = document.getElementById("pinBox");
+    const pinHintLabel = document.getElementById("pinHintLabel");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+    const openSurpriseBtn = document.getElementById("openSurpriseBtn");
+
+    const displayName = document.getElementById("displayName");
+    const displaySender = document.getElementById("displaySender");
+    const displayPromise = document.getElementById("displayPromise");
+    const typewriterText = document.getElementById("typewriterText");
+    const polaroidGrid = document.getElementById("polaroidGrid");
+    const gallerySection = document.getElementById("gallerySection");
+
+    const customizeFab = document.getElementById("customizeFab");
+    const drawerModal = document.getElementById("drawerModal");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    const tabCreateBtn = document.getElementById("tabCreateBtn");
+    const tabStatusBtn = document.getElementById("tabStatusBtn");
+    const tabCreatePane = document.getElementById("tabCreatePane");
+    const tabStatusPane = document.getElementById("tabStatusPane");
+
+    const inputReceiver = document.getElementById("inputReceiver");
+    const inputSender = document.getElementById("inputSender");
+    const inputMessage = document.getElementById("inputMessage");
+    const inputPromise = document.getElementById("inputPromise");
+    const inputSecretCode = document.getElementById("inputSecretCode");
+    const inputSecretHint = document.getElementById("inputSecretHint");
+    const photoSlotsEl = document.getElementById("photoSlots");
+    const previewApplyBtn = document.getElementById("previewApplyBtn");
+    const generateLinkBtn = document.getElementById("generateLinkBtn");
+    const shareResultBox = document.getElementById("shareResultBox");
+    const generatedUrlInput = document.getElementById("generatedUrlInput");
+    const copyAgainBtn = document.getElementById("copyAgainBtn");
+    const nativeShareBtn = document.getElementById("nativeShareBtn");
+
+    const statusIdInput = document.getElementById("statusIdInput");
+    const checkStatusBtn = document.getElementById("checkStatusBtn");
+    const statusOutput = document.getElementById("statusOutput");
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCap = document.getElementById("lightboxCap");
+    const toastEl = document.getElementById("toast");
+
+    /* ================= TOAST & BULLETPROOF COPY ================= */
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      renderEmojis(toastEl);
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3100);
+    }
+
+    async function copyTextSafely(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    /* ================= ROMANTIC MUSIC BOX SYNTHESIZER ================= */
+    let audioCtx = null;
+    let musicTimer = null;
+    let isMusicPlaying = false;
+    let noteStep = 0;
+
+    // Dreamy romantic progression (Cmaj7 -> Am7 -> Fmaj7 -> G6)
+    const melodyNotes = [
+      523.25, 659.25, 783.99, 987.77, 783.99, 659.25,
+      440.00, 523.25, 659.25, 783.99, 659.25, 523.25,
+      349.23, 440.00, 523.25, 659.25, 523.25, 440.00,
+      392.00, 493.88, 587.33, 659.25, 587.33, 493.88
+    ];
+    const bassNotes = [261.63, 220.00, 174.61, 196.00];
+
+    function playRomanticNote(freq, duration, volume = 0.085, type = "sine") {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const harmonic = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const hGain = audioCtx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      harmonic.type = "triangle";
+      harmonic.frequency.setValueAtTime(freq * 2, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      hGain.gain.setValueAtTime(0.0001, now);
+      hGain.gain.exponentialRampToValueAtTime(volume * 0.22, now + 0.02);
+      hGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.55);
+
+      osc.connect(gain);
+      harmonic.connect(hGain);
+      gain.connect(audioCtx.destination);
+      hGain.connect(audioCtx.destination);
+
+      osc.start(now);
+      harmonic.start(now);
+      osc.stop(now + duration + 0.05);
+      harmonic.stop(now + duration + 0.05);
+    }
+
+    function startMusic() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        if (isMusicPlaying) return;
+
+        isMusicPlaying = true;
+        updateMusicUI();
+
+        const tick = () => {
+          if (!isMusicPlaying) return;
+          const freq = melodyNotes[noteStep % melodyNotes.length];
+          playRomanticNote(freq, 1.45, 0.075, "sine");
+          if (noteStep % 6 === 0) {
+            const bIdx = Math.floor((noteStep % melodyNotes.length) / 6);
+            playRomanticNote(bassNotes[bIdx], 2.8, 0.045, "triangle");
+          }
+          noteStep++;
+        };
+
+        tick();
+        musicTimer = setInterval(tick, 460);
+      } catch (_) {}
+    }
+
+    function stopMusic() {
+      isMusicPlaying = false;
+      clearInterval(musicTimer);
+      updateMusicUI();
+    }
+
+    function updateMusicUI() {
+      const eq = document.getElementById("eqBars");
+      const lbl = document.getElementById("musicBtnLabel");
+      if (isMusicPlaying) {
+        eq.classList.add("playing");
+        lbl.textContent = "চলছে 🎶";
+      } else {
+        eq.classList.remove("playing");
+        lbl.textContent = "মিউজিক 🎵";
+      }
+      renderEmojis(lbl);
+    }
+
+    document.getElementById("musicBtn").addEventListener("click", () => {
+      if (isMusicPlaying) stopMusic();
+      else startMusic();
+    });
+
+    /* ================= AMBIENT PETALS & FIREWORKS CANVASES ================= */
+    const ambientCanvas = document.getElementById("ambientCanvas");
+    const aCtx = ambientCanvas.getContext("2d");
+    const fwCanvas = document.getElementById("fireworksCanvas");
+    const fCtx = fwCanvas.getContext("2d");
+
+    function resizeCanvases() {
+      ambientCanvas.width = window.innerWidth;
+      ambientCanvas.height = window.innerHeight;
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+    }
+    resizeCanvases();
+    window.addEventListener("resize", resizeCanvases);
+
+    // Floating hearts
+    const petals = Array.from({ length: 28 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      size: 6 + Math.random() * 10,
+      speedY: 0.35 + Math.random() * 0.75,
+      speedX: (Math.random() - 0.5) * 0.5,
+      alpha: 0.25 + Math.random() * 0.45,
+      color: ["#ff85c0", "#f72585", "#cdb4db", "#f6bd60", "#ffc2e0"][Math.floor(Math.random() * 5)],
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    function drawMiniHeart(ctx, x, y, size, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.translate(x, y);
+      ctx.beginPath();
+      const s = size * 0.5;
+      ctx.moveTo(0, s * 0.35);
+      ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.4, s * 0.65, 0, s * 1.5);
+      ctx.bezierCurveTo(s * 1.4, s * 0.65, s, -s * 0.5, 0, s * 0.35);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateAmbient() {
+      aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+      petals.forEach(p => {
+        p.y -= p.speedY;
+        p.phase += 0.02;
+        p.x += Math.sin(p.phase) * 0.45 + p.speedX;
+        if (p.y < -25) {
+          p.y = ambientCanvas.height + 20;
+          p.x = Math.random() * ambientCanvas.width;
+        }
+        drawMiniHeart(aCtx, p.x, p.y, p.size, p.color, p.alpha);
+      });
+      requestAnimationFrame(animateAmbient);
+    }
+
+    // Fireworks Particles
+    let fwParticles = [];
+    const fwColors = ["#f72585", "#ff5ca8", "#ff94c8", "#ffd166", "#c77dff", "#ff758f", "#ffffff"];
+
+    function launchFirework(x, y, count = 42) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 2.2 + Math.random() * 5.2;
+        fwParticles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.014 + Math.random() * 0.014,
+          size: 2.5 + Math.random() * 3.5,
+          color: fwColors[Math.floor(Math.random() * fwColors.length)],
+          isHeart: Math.random() > 0.65
+        });
+      }
+    }
+
+    function burstCelebration(bursts = 4) {
+      for (let i = 0; i < bursts; i++) {
+        setTimeout(() => {
+          const rx = window.innerWidth * (0.18 + Math.random() * 0.64);
+          const ry = window.innerHeight * (0.15 + Math.random() * 0.42);
+          launchFirework(rx, ry, 46);
+        }, i * 260);
+      }
+    }
+
+    function animateFireworks() {
+      fCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+      fwParticles = fwParticles.filter(p => p.life > 0.02);
+      fwParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.065;
+        p.vx *= 0.985;
+        p.life -= p.decay;
+        if (p.isHeart) {
+          drawMiniHeart(fCtx, p.x, p.y, p.size * 2.2, p.color, p.life);
+        } else {
+          fCtx.save();
+          fCtx.globalAlpha = p.life;
+          fCtx.fillStyle = p.color;
+          fCtx.beginPath();
+          fCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fCtx.fill();
+          fCtx.restore();
+        }
+      });
+      requestAnimationFrame(animateFireworks);
+    }
+
+    /* ================= LIVE 2027 COUNTDOWN ================= */
+    const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    function toBnNum(n) {
+      return String(n).padStart(2, "0").replace(/\d/g, d => bnDigits[d]);
+    }
+
+    function updateCountdown() {
+      const target = new Date("2027-01-01T00:00:00").getTime();
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        countdownWrap.innerHTML = `<div class="countdown-done">🎆 ২০২৭ চলে এসেছে! শুভ নববর্ষ! 🥂🩷</div>`;
+        renderEmojis(countdownWrap);
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      countdownWrap.innerHTML = `
+        <div class="countdown-box">
+          <div class="cd-item"><div class="cd-num">${toBnNum(d)}</div><div class="cd-lbl">দিন</div></div>
+          <div class="cd-item"><div class="cd-num">${toBnNum(h)}</div><div class="cd-lbl">ঘণ্টা</div></div>
+          <div class="cd-item"><div class="cd-num">${toBnNum(m)}</div><div class="cd-lbl">মিনিট</div></div>
+          <div class="cd-item"><div class="cd-num">${toBnNum(s)}</div><div class="cd-lbl">সেকেন্ড</div></div>
+        </div>`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ================= SCRATCH CARD ================= */
+    const scratchCanvas = document.getElementById("scratchCanvas");
+    const sCtx = scratchCanvas.getContext("2d");
+    let isScratching = false;
+    let scratchCleared = false;
+
+    function initScratchCard() {
+      const wrap = document.getElementById("scratchWrap");
+      const rect = wrap.getBoundingClientRect();
+      const w = Math.max(rect.width, 280);
+      const h = Math.max(rect.height, 145);
+      scratchCanvas.width = w;
+      scratchCanvas.height = h;
+      scratchCanvas.classList.remove("cleared");
+      scratchCleared = false;
+
+      const grad = sCtx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#ff75b5");
+      grad.addColorStop(0.5, "#f72585");
+      grad.addColorStop(1, "#ff94c8");
+      sCtx.globalCompositeOperation = "source-over";
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, w, h);
+
+      // Cute subtle polka dots on foil
+      sCtx.fillStyle = "rgba(255,255,255,0.22)";
+      for (let x = 18; x < w; x += 28) {
+        for (let y = 16; y < h; y += 26) {
+          sCtx.beginPath();
+          sCtx.arc(x, y, 3, 0, Math.PI * 2);
+          sCtx.fill();
+        }
+      }
+
+      sCtx.fillStyle = "#ffffff";
+      sCtx.font = "700 18px 'Baloo Da 2', sans-serif";
+      sCtx.textAlign = "center";
+      sCtx.textBaseline = "middle";
+      sCtx.fillText("এখানে ঘষে গোপন প্রমিজ দেখো ✨", w / 2, h / 2);
+    }
+
+    function scratchAt(clientX, clientY) {
+      if (scratchCleared) return;
+      const rect = scratchCanvas.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * scratchCanvas.width;
+      const y = ((clientY - rect.top) / rect.height) * scratchCanvas.height;
+      sCtx.globalCompositeOperation = "destination-out";
+      sCtx.beginPath();
+      sCtx.arc(x, y, 22, 0, Math.PI * 2);
+      sCtx.fill();
+      checkScratchProgress();
+    }
+
+    let checkThrottle = 0;
+    function checkScratchProgress() {
+      const now = Date.now();
+      if (now - checkThrottle < 160) return;
+      checkThrottle = now;
+      const data = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+      let transparent = 0;
+      const step = 16;
+      for (let i = 3; i < data.length; i += 4 * step) {
+        if (data[i] < 128) transparent++;
+      }
+      const ratio = transparent / (data.length / (4 * step));
+      if (ratio > 0.44) revealScratchCompletely();
+    }
+
+    function revealScratchCompletely() {
+      if (scratchCleared) return;
+      scratchCleared = true;
+      scratchCanvas.classList.add("cleared");
+      document.getElementById("scratchHelper").textContent = "ইয়ে! ২০২৭-এর গোপন প্রমিজ আনলক হয়ে গেছে! 💖✨";
+      renderEmojis(document.getElementById("scratchHelper"));
+      burstCelebration(2);
+    }
+
+    scratchCanvas.addEventListener("pointerdown", e => {
+      isScratching = true;
+      scratchAt(e.clientX, e.clientY);
+    });
+    window.addEventListener("pointermove", e => {
+      if (isScratching) scratchAt(e.clientX, e.clientY);
+    });
+    window.addEventListener("pointerup", () => { isScratching = false; });
+    scratchCanvas.addEventListener("dblclick", revealScratchCompletely);
+
+    /* ================= RENDER UI (ZERO-FLICKER EMOJI TYPEWRITER) ================= */
+    let typingTimer = null;
+
+    function runTypewriter(fullText) {
+      clearTimeout(typingTimer);
+      typewriterText.innerHTML = "";
+      const clusters = splitGraphemes(fullText);
+      let idx = 0;
+      const contentSpan = document.createElement("span");
+      const cursor = document.createElement("span");
+      cursor.className = "cursor-blink";
+      typewriterText.appendChild(contentSpan);
+      typewriterText.appendChild(cursor);
+
+      let currentTextNode = null;
+
+      function step() {
+        if (idx < clusters.length) {
+          const ch = clusters[idx++];
+          if (/\p{Extended_Pictographic}/u.test(ch)) {
+            currentTextNode = null;
+            const emojiSpan = document.createElement("span");
+            emojiSpan.textContent = ch;
+            contentSpan.appendChild(emojiSpan);
+            renderEmojis(emojiSpan);
+          } else {
+            if (!currentTextNode) {
+              currentTextNode = document.createTextNode("");
+              contentSpan.appendChild(currentTextNode);
+            }
+            currentTextNode.nodeValue += ch;
+          }
+          typingTimer = setTimeout(step, 24);
+        } else {
+          cursor.remove();
+        }
+      }
+      step();
+    }
+
+    function renderPolaroids() {
+      const validPhotos = state.photos.filter(p => p && p.url);
+      polaroidGrid.innerHTML = "";
+
+      // Hide gallery completely when no photos are uploaded
+      if (validPhotos.length === 0) {
+        gallerySection.style.display = "none";
+        return;
+      }
+
+      gallerySection.style.display = "block";
+      validPhotos.forEach(photo => {
+        const card = document.createElement("div");
+        card.className = "polaroid";
+        const cap = photo.caption || "আমাদের সুন্দর মুহূর্ত 🩷";
+        card.innerHTML = `
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-img-wrap"><img src="${escapeHtml(photo.url)}" alt="Memory" loading="lazy" /></div>
+          <div class="polaroid-cap"></div>`;
+        card.querySelector(".polaroid-cap").textContent = cap;
+        card.addEventListener("click", () => {
+          lightboxImg.src = photo.url;
+          lightboxCap.textContent = cap;
+          renderEmojis(lightboxCap);
+          lightbox.classList.add("open");
+        });
+        polaroidGrid.appendChild(card);
+      });
+      renderEmojis(polaroidGrid);
+    }
+
+    function applyStateToUI(runTyping = false) {
+      const rName = state.receiverName.trim() || "প্রিয়তমা";
+      const sName = state.senderName.trim();
+
+      lockHeading.textContent = `হ্যালো, ${rName}! 🩷`;
+      lockSubtitle.textContent = sName
+        ? `${sName} অনেক আদর আর ভালোবাসা দিয়ে তোমার জন্য ২০২৭-এর স্পেশাল সারপ্রাইজ পাঠিয়েছে 💌✨`
+        : "কেউ একজন অনেক আদর আর ভালোবাসা দিয়ে তোমার জন্য ২০২৭-এর স্পেশাল সারপ্রাইজ পাঠিয়েছে 💌✨";
+
+      if (state.secretCode && state.secretCode.trim()) {
+        pinBox.style.display = "block";
+        pinHintLabel.textContent = state.secretHint?.trim()
+          ? `🔐 হিন্ট: ${state.secretHint.trim()}`
+          : "🔐 গোপন কোড দিয়ে আনলক করো";
+      } else {
+        pinBox.style.display = "none";
+      }
+
+      displayName.textContent = rName;
+      displaySender.textContent = sName ? `— শুধুই তোমার, ${sName} 🩷` : "— শুধুই তোমার 🩷";
+      displayPromise.textContent = state.promise.trim() || "২০২৭-এ তোমাকে আরও বেশি ভালোবাসবো! 🧸💖";
+
+      renderPolaroids();
+      if (runTyping) {
+        runTypewriter(state.message);
+      } else {
+        typewriterText.textContent = state.message;
+        renderEmojis(typewriterText);
+      }
+
+      renderEmojis(lockScreen);
+      renderEmojis(mainContent);
+    }
+
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+
+    /* ================= OPEN SURPRISE & TRACKING ================= */
+    const wrongPinJokes = [
+      "উঁহু! ভুল কোড দিচ্ছো, আরেকবার ভাবো 😜",
+      "টেডি কিন্তু মুখ গোমড়া করে ফেলছে! ঠিক কোড দাও 🧸",
+      "আরে বাবা! হিন্টটা ভালো করে পড়ো তো 🫣🩷"
+    ];
+    let wrongPinTries = 0;
+
+    openSurpriseBtn.addEventListener("click", async () => {
+      if (state.secretCode && state.secretCode.trim()) {
+        const entered = pinInput.value.trim().toLowerCase();
+        const expected = state.secretCode.trim().toLowerCase();
+        if (entered !== expected) {
+          pinError.textContent = wrongPinJokes[wrongPinTries % wrongPinJokes.length];
+          renderEmojis(pinError);
+          wrongPinTries++;
+          pinInput.focus();
+          return;
+        }
+      }
+
+      startMusic();
+      lockScreen.classList.add("fade-out");
+      setTimeout(() => {
+        lockScreen.style.display = "none";
+        mainContent.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "instant" });
+        initScratchCard();
+        runTypewriter(state.message);
+        burstCelebration(5);
+      }, 460);
+
+      if (state.wishId && !state.opened) {
+        state.opened = true;
+        try {
+          await updateDoc(doc(db, "wishes", state.wishId), {
+            opened: true,
+            openedAt: serverTimestamp()
+          });
+        } catch (_) {}
+      }
+    });
+
+    /* ================= HERO INTERACTIONS ================= */
+    document.getElementById("fireworkBtn").addEventListener("click", () => {
+      burstCelebration(4);
+      showToast("শুভ নববর্ষ ২০২৭! 🎆💖");
+    });
+
+    const hugMessages = [
+      "একটা বড়সড় টেডি হাগ পৌঁছে গেছে! 🧸🫶",
+      "আরেকটা সুপার টাইট হাগ পাঠানো হলো! 🩷✨",
+      "উফফ! এত আদর! টেডি তো লজ্জা পেয়ে গেল 🥹🎀"
+    ];
+    let hugClicks = 0;
+
+    document.getElementById("hugBtn").addEventListener("click", async () => {
+      showToast(hugMessages[hugClicks % hugMessages.length]);
+      hugClicks++;
+      burstCelebration(2);
+      if (state.wishId) {
+        try {
+          await updateDoc(doc(db, "wishes", state.wishId), {
+            hugCount: increment(1)
+          });
+        } catch (_) {}
+      }
+    });
+
+    /* ================= FUNNY + ROMANTIC MINI-GAME ================= */
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const gameArena = document.getElementById("gameArena");
+    const gameTaunt = document.getElementById("gameTaunt");
+    const gameCelebration = document.getElementById("gameCelebration");
+
+    const funnyTaunts = [
+      "ধরতে পারবা না! হ্যাঁ বাটনে চাপ দাও 😜",
+      "ভুল বাটনে হাত যাচ্ছে কেন?! 🤨🩷",
+      "টেডি কিন্তু কান্না করে দিবে 🧸🥹",
+      "না বলার অপশন ২০২৭-এ ব্যান করা হয়েছে! 😂",
+      "চেষ্টা বৃথা! চুপচাপ হ্যাঁ বলে দাও 🎀💖"
+    ];
+    let dodgeCount = 0;
+
+    function dodgeNoButton(e) {
+      if (e) e.preventDefault();
+      const arenaRect = gameArena.getBoundingClientRect();
+      const btnW = noBtn.offsetWidth || 88;
+      const btnH = noBtn.offsetHeight || 42;
+      const maxX = Math.max(12, arenaRect.width - btnW - 14);
+      const maxY = Math.max(12, arenaRect.height - btnH - 14);
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = `${8 + Math.random() * maxX}px`;
+      noBtn.style.top = `${8 + Math.random() * maxY}px`;
+
+      gameTaunt.textContent = funnyTaunts[dodgeCount % funnyTaunts.length];
+      renderEmojis(gameTaunt);
+      dodgeCount++;
+
+      const scale = Math.min(1.26, 1 + dodgeCount * 0.045);
+      yesBtn.style.transform = `scale(${scale})`;
+    }
+
+    noBtn.addEventListener("mouseenter", dodgeNoButton);
+    noBtn.addEventListener("touchstart", dodgeNoButton, { passive: false });
+    noBtn.addEventListener("click", dodgeNoButton);
+
+    yesBtn.addEventListener("click", async () => {
+      gameArena.style.display = "none";
+      gameTaunt.style.display = "none";
+      gameCelebration.style.display = "block";
+      renderEmojis(gameCelebration);
+      burstCelebration(6);
+      showToast("চুক্তি পাকা! ২০২৭ আমাদেরই! 💖🎆");
+
+      if (state.wishId && !state.accepted) {
+        state.accepted = true;
+        try {
+          await updateDoc(doc(db, "wishes", state.wishId), {
+            accepted: true,
+            acceptedAt: serverTimestamp()
+          });
+        } catch (_) {}
+      }
+    });
+
+    /* ================= CLOUDINARY COMPRESSED UPLOAD ================= */
+    function compressImage(file, maxSide = 1200, quality = 0.84) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSide || height > maxSide) {
+              if (width > height) {
+                height = Math.round((height * maxSide) / width);
+                width = maxSide;
+              } else {
+                width = Math.round((width * maxSide) / height);
+                height = maxSide;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            canvas.toBlob(
+              blob => (blob ? resolve(blob) : resolve(file)),
+              "image/jpeg",
+              quality
+            );
+          };
+          img.onerror = () => resolve(file);
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error("File read error"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadToCloudinary(file) {
+      const compressedBlob = await compressImage(file);
+      const fd = new FormData();
+      fd.append("file", compressedBlob, "memory.jpg");
+      fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+      const res = await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+        { method: "POST", body: fd }
+      );
+      if (!res.ok) throw new Error("Cloudinary upload failed");
+      const data = await res.json();
+      if (!data.secure_url) throw new Error("No image URL returned");
+      return data.secure_url.replace("/upload/", "/upload/f_auto,q_auto/");
+    }
+
+    function renderPhotoSlots() {
+      photoSlotsEl.innerHTML = "";
+      for (let i = 0; i < 3; i++) {
+        const photo = state.photos[i] || { url: "", caption: "" };
+        const slot = document.createElement("div");
+        slot.className = "photo-slot";
+        slot.innerHTML = `
+          <div class="slot-preview" id="slotPrev_${i}">
+            ${photo.url ? `<img src="${escapeHtml(photo.url)}" alt="Photo ${i + 1}" />` : `<span style="font-size:1.5rem;">📷</span><span>ছবি ${toBnNum(i + 1).slice(-1)}</span>`}
+            <div class="slot-spinner" id="slotSpin_${i}">
+              <div class="spin-ring"></div>
+              <span>আপলোড...</span>
+            </div>
+            <button type="button" class="slot-remove ${photo.url ? "show" : ""}" id="slotRem_${i}" title="মুছো">✕</button>
+          </div>
+          <input type="file" accept="image/*" id="slotFile_${i}" style="display:none;" />
+          <input type="text" class="slot-caption" id="slotCap_${i}" value="${escapeHtml(photo.caption || "")}" placeholder="ক্যাপশন..." />
+        `;
+        photoSlotsEl.appendChild(slot);
+
+        const prevEl = slot.querySelector(`#slotPrev_${i}`);
+        const fileEl = slot.querySelector(`#slotFile_${i}`);
+        const spinEl = slot.querySelector(`#slotSpin_${i}`);
+        const remEl = slot.querySelector(`#slotRem_${i}`);
+        const capEl = slot.querySelector(`#slotCap_${i}`);
+
+        prevEl.addEventListener("click", e => {
+          if (e.target === remEl) return;
+          fileEl.click();
+        });
+
+        remEl.addEventListener("click", e => {
+          e.stopPropagation();
+          state.photos[i].url = "";
+          renderPhotoSlots();
+          showToast("ছবি সরানো হয়েছে 🗑️");
+        });
+
+        capEl.addEventListener("input", () => {
+          state.photos[i].caption = capEl.value;
+        });
+
+        fileEl.addEventListener("change", async () => {
+          const file = fileEl.files?.[0];
+          if (!file) return;
+          spinEl.classList.add("active");
+          state.uploadingCount++;
+          try {
+            const url = await uploadToCloudinary(file);
+            state.photos[i].url = url;
+            showToast(`ছবি ${toBnNum(i + 1).slice(-1)} আপলোড সফল! 📸✨`);
+            renderPhotoSlots();
+          } catch (err) {
+            console.error(err);
+            showToast("ছবি আপলোড হয়নি, ইন্টারনেট চেক করে আবার চেষ্টা করো! ⚠️");
+          } finally {
+            state.uploadingCount = Math.max(0, state.uploadingCount - 1);
+            spinEl.classList.remove("active");
+          }
+        });
+      }
+      renderEmojis(photoSlotsEl);
+    }
+
+    /* ================= DRAWER & LINK GENERATION (FIREBASE + FALLBACK) ================= */
+    function openDrawer() {
+      inputReceiver.value = state.receiverName;
+      inputSender.value = state.senderName;
+      inputMessage.value = state.message;
+      inputPromise.value = state.promise;
+      inputSecretCode.value = state.secretCode;
+      inputSecretHint.value = state.secretHint;
+      renderPhotoSlots();
+
+      const lastId = localStorage.getItem("lastWish2027Id");
+      if (lastId && !statusIdInput.value) statusIdInput.value = lastId;
+
+      drawerModal.classList.add("open");
+      renderEmojis(drawerModal);
+    }
+
+    function closeDrawer() {
+      drawerModal.classList.remove("open");
+    }
+
+    customizeFab.addEventListener("click", openDrawer);
+    closeDrawerBtn.addEventListener("click", closeDrawer);
+    drawerModal.addEventListener("click", e => {
+      if (e.target === drawerModal) closeDrawer();
+    });
+
+    tabCreateBtn.addEventListener("click", () => {
+      tabCreateBtn.classList.add("active");
+      tabStatusBtn.classList.remove("active");
+      tabCreatePane.style.display = "block";
+      tabStatusPane.style.display = "none";
+    });
+
+    tabStatusBtn.addEventListener("click", () => {
+      tabStatusBtn.classList.add("active");
+      tabCreateBtn.classList.remove("active");
+      tabCreatePane.style.display = "none";
+      tabStatusPane.style.display = "block";
+      if (statusIdInput.value.trim()) checkGiftStatus();
+    });
+
+    function syncFormToState() {
+      state.receiverName = inputReceiver.value.trim();
+      state.senderName = inputSender.value.trim();
+      state.message = inputMessage.value.trim() || state.message;
+      state.promise = inputPromise.value.trim() || state.promise;
+      state.secretCode = inputSecretCode.value.trim();
+      state.secretHint = inputSecretHint.value.trim();
+    }
+
+    previewApplyBtn.addEventListener("click", () => {
+      syncFormToState();
+      applyStateToUI(mainContent.style.display === "block");
+      closeDrawer();
+      showToast("প্রিভিউ আপডেট হয়েছে! 🎀✨");
+    });
+
+    function makeShortId(len = 6) {
+      const chars = "abcdefghjkmnpqrstuvwxyz23456789";
+      let out = "";
+      for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    function buildBaseUrl() {
+      return `${window.location.origin}${window.location.pathname}`;
+    }
+
+    generateLinkBtn.addEventListener("click", async () => {
+      if (state.uploadingCount > 0) {
+        showToast("ছবি আপলোড শেষ হওয়া পর্যন্ত একটু অপেক্ষা করো ⏳");
+        return;
+      }
+
+      syncFormToState();
+      applyStateToUI(mainContent.style.display === "block");
+
+      const originalBtnText = generateLinkBtn.textContent;
+      generateLinkBtn.disabled = true;
+      generateLinkBtn.textContent = "লিংক তৈরি হচ্ছে... ⏳";
+
+      const cleanPhotos = state.photos
+        .filter(p => p && p.url)
+        .map(p => ({ url: p.url, caption: (p.caption || "").trim() }));
+
+      const payload = {
+        receiverName: state.receiverName || "প্রিয়তমা",
+        senderName: state.senderName,
+        message: state.message,
+        promise: state.promise,
+        secretCode: state.secretCode,
+        secretHint: state.secretHint,
+        photos: cleanPhotos,
+        opened: false,
+        openedAt: null,
+        accepted: false,
+        acceptedAt: null,
+        hugCount: 0,
+        createdAt: serverTimestamp()
+      };
+
+      let finalUrl = "";
+
+      try {
+        const shortId = makeShortId(6);
+        await setDoc(doc(db, "wishes", shortId), payload);
+        finalUrl = `${buildBaseUrl()}?id=${shortId}`;
+        localStorage.setItem("lastWish2027Id", shortId);
+        statusIdInput.value = shortId;
+      } catch (err) {
+        console.warn("Firestore save fallback triggered:", err);
+        const fallbackData = {
+          r: state.receiverName || "প্রিয়তমা",
+          s: state.senderName,
+          m: state.message,
+          p: state.promise,
+          k: state.secretCode,
+          h: state.secretHint,
+          ph: cleanPhotos
+        };
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(fallbackData))));
+        finalUrl = `${buildBaseUrl()}?d=${encodeURIComponent(encoded)}`;
+      }
+
+      generatedUrlInput.value = finalUrl;
+      shareResultBox.classList.add("show");
+      const copied = await copyTextSafely(finalUrl);
+
+      generateLinkBtn.disabled = false;
+      generateLinkBtn.textContent = originalBtnText;
+      renderEmojis(generateLinkBtn);
+      renderEmojis(shareResultBox);
+
+      if (copied) showToast("সারপ্রাইজ লিংক কপি হয়েছে! এখনই পাঠিয়ে দাও 💌✨");
+      else showToast("লিংক রেডি! নিচ থেকে কপি করে পাঠিয়ে দাও 🔗");
+    });
+
+    copyAgainBtn.addEventListener("click", async () => {
+      const ok = await copyTextSafely(generatedUrlInput.value);
+      showToast(ok ? "আবার কপি হয়েছে! 📋💖" : "লিংক সিলেক্ট করে কপি করো");
+    });
+
+    nativeShareBtn.addEventListener("click", async () => {
+      const url = generatedUrlInput.value;
+      if (!url) return;
+      const rName = state.receiverName || "প্রিয়তমা";
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "শুভ নববর্ষ ২০২৭ 🎀🧸",
+            text: `${rName}, তোমার জন্য ২০২৭-এর একটা স্পেশাল সারপ্রাইজ আছে! 💌✨`,
+            url
+          });
+          return;
+        } catch (_) {}
+      }
+      await copyTextSafely(url);
+      showToast("লিংক কপি হয়েছে—মেসেঞ্জারে পেস্ট করে দাও! 💌");
+    });
+
+    /* ================= STATUS TRACKER (FIREBASE) ================= */
+    function extractId(raw) {
+      const txt = raw.trim();
+      if (!txt) return "";
+      try {
+        if (txt.includes("?id=")) {
+          const u = new URL(txt);
+          return u.searchParams.get("id") || "";
+        }
+      } catch (_) {}
+      return txt.replace(/[^a-zA-Z0-9_-]/g, "");
+    }
+
+    function formatTime(ts) {
+      if (!ts) return "—";
+      try {
+        const d = ts.toDate ? ts.toDate() : new Date(ts);
+        return d.toLocaleString("bn-BD", {
+          day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
+        });
+      } catch (_) {
+        return "দেখেছে ✨";
+      }
+    }
+
+    async function checkGiftStatus() {
+      const id = extractId(statusIdInput.value);
+      if (!id) {
+        showToast("সঠিক গিফট আইডি বা লিংক দাও 🔍");
+        return;
+      }
+      statusOutput.innerHTML = `<div class="status-card" style="text-align:center;">স্ট্যাটাস চেক করা হচ্ছে... ⏳</div>`;
+      renderEmojis(statusOutput);
+
+      try {
+        const snap = await getDoc(doc(db, "wishes", id));
+        if (!snap.exists()) {
+          statusOutput.innerHTML = `<div class="status-card" style="text-align:center; color:#d90429;">এই আইডিতে কোনো সারপ্রাইজ পাওয়া যায়নি 😕</div>`;
+          renderEmojis(statusOutput);
+          return;
+        }
+        const d = snap.data();
+        statusOutput.innerHTML = `
+          <div class="status-card">
+            <div class="status-row">
+              <span>প্রিয়জনের নাম</span>
+              <strong>${escapeHtml(d.receiverName || "প্রিয়তমা")} 🩷</strong>
+            </div>
+            <div class="status-row">
+              <span>সারপ্রাইজ খুলেছে?</span>
+              <span class="status-pill ${d.opened ? "yes" : "wait"}">${d.opened ? "হ্যাঁ, দেখেছে! 🎉" : "এখনো খোলেনি ⏳"}</span>
+            </div>
+            <div class="status-row">
+              <span>খোলার সময়</span>
+              <span>${d.opened ? escapeHtml(formatTime(d.openedAt)) : "—"}</span>
+            </div>
+            <div class="status-row">
+              <span>“হ্যাঁ, সবসময়!” বলেছে?</span>
+              <span class="status-pill ${d.accepted ? "yes" : "wait"}">${d.accepted ? "হ্যাঁ বলেছে! 💖" : "উত্তর বাকি 🫣"}</span>
+            </div>
+            <div class="status-row">
+              <span>টেডি হাগ পাঠিয়েছে</span>
+              <strong>${toBnNum(d.hugCount || 0)} বার 🧸🫶</strong>
+            </div>
+          </div>`;
+        renderEmojis(statusOutput);
+      } catch (err) {
+        console.error(err);
+        statusOutput.innerHTML = `<div class="status-card" style="text-align:center; color:#d90429;">স্ট্যাটাস লোড করা যায়নি, ইন্টারনেট চেক করো ⚠️</div>`;
+        renderEmojis(statusOutput);
+      }
+    }
+
+    checkStatusBtn.addEventListener("click", checkGiftStatus);
+
+    /* ================= INITIALIZE PAGE FROM URL ================= */
+    async function bootstrap() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      const fallbackEncoded = params.get("d");
+
+      if (id) {
+        state.wishId = id;
+        state.isGiftMode = true;
+        customizeFab.classList.add("hidden");
+        try {
+          const snap = await getDoc(doc(db, "wishes", id));
+          if (snap.exists()) {
+            const d = snap.data();
+            state.receiverName = d.receiverName || "";
+            state.senderName = d.senderName || "";
+            state.message = d.message || state.message;
+            state.promise = d.promise || state.promise;
+            state.secretCode = d.secretCode || "";
+            state.secretHint = d.secretHint || "";
+            state.opened = Boolean(d.opened);
+            state.accepted = Boolean(d.accepted);
+            if (Array.isArray(d.photos)) {
+              state.photos = [0, 1, 2].map(i => d.photos[i] || { url: "", caption: "" });
+            }
+          } else {
+            showToast("লিংকটি খুঁজে পাওয়া যায়নি 🎀");
+          }
+        } catch (err) {
+          console.error("Firestore read error:", err);
+          showToast("লোড করতে সমস্যা হয়েছে, আবার রিলোড দাও ⚠️");
+        }
+      } else if (fallbackEncoded) {
+        state.isGiftMode = true;
+        customizeFab.classList.add("hidden");
+        try {
+          const d = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(fallbackEncoded)))));
+          state.receiverName = d.r || "";
+          state.senderName = d.s || "";
+          state.message = d.m || state.message;
+          state.promise = d.p || state.promise;
+          state.secretCode = d.k || "";
+          state.secretHint = d.h || "";
+          if (Array.isArray(d.ph)) {
+            state.photos = [0, 1, 2].map(i => d.ph[i] || { url: "", caption: "" });
+          }
+        } catch (_) {}
+      }
+
+      applyStateToUI(false);
+      renderEmojis(document.body);
+
+      setTimeout(() => {
+        loadingOverlay.classList.add("hidden");
+      }, 450);
+    }
+
+    window.addEventListener("load", () => {
+      animateAmbient();
+      animateFireworks();
+      bootstrap();
+    });
+  </script>
+</body>
+</html>
